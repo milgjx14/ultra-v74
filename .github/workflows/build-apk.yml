@@ -15,7 +15,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip Ultra v74 project
-        run: unzip -o ultra-v74-github-apk.zip -d .
+        run: |
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          unzip -o "$ZIP_FILE" -d .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
